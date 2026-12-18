@@ -1,0 +1,52 @@
+player_count = 3           # 2 to 4: the first this many players below take part
+
+# List players clockwise as seen from above, everyone facing the middle.
+# With a single camera, players stand in an arc facing it and are matched to this
+# list from RIGHT to LEFT on the (mirrored) screen. Names are shown before a round.
+#
+# address: where that player's watch listens (leave it out to play without one)
+# glove:   Bluetooth address of that player's bHaptics glove. Don't fill it in by
+#          hand: run hot-potato-gloves
+# camera:  same value for everyone = one shared camera; all different = one each.
+#          A webcam index (0 = the first webcam) or a video file / stream URL.
+
+[[players]]
+name = "Player 1"
+address = "127.0.0.1:5005"
+camera = 0
+
+[[players]]
+name = "Player 2"
+address = "127.0.0.1:5006"
+camera = 0
+
+[[players]]
+name = "Player 3"
+address = "127.0.0.1:5007"
+camera = 0
+
+[[players]]
+name = "Player 4"
+address = "127.0.0.1:5008"
+camera = 0
+
+[game]
+fuse_min_s = 20.0          # the potato explodes at a random time between these two
+fuse_max_s = 60.0
+start_delay_s = 3.0        # countdown after pressing Space
+pass_cooldown_s = 1.0      # ignore a player's movements this long after they pass
+
+[vibration]
+interval_start_s = 1.2     # time between pulses when the fuse is fresh...
+interval_end_s = 0.16      # ...and just before the explosion
+intensity_start = 25
+intensity_end = 85
+pulse_ms = 90
+explosion_intensity = 100
+explosion_ms = 1500
+
+[gesture]                  # throws missed? lower these. false throws? raise them.
+window_s = 0.30
+min_distance_m = 0.28
+min_speed_mps = 1.5
+min_visibility = 0.5
